@@ -16,5 +16,6 @@ Angular and React also often need asynchronous asserts (childMutation or attribu
 
 ## References
 [1] https://stackoverflow.com/questions/23892547/what-is-the-best-way-to-trigger-onchange-event-in-react-js
+
 [2] https://stackoverflow.com/questions/40894637/how-to-programmatically-fill-input-elements-built-with-react
 
