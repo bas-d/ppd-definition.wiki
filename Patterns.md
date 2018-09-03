@@ -3,7 +3,7 @@ This page contains some commonly found patterns that are found when constructing
 
 ## Simulating user input
 Sometimes, it is not possible to submit a form until the website has detected that the user has changed an input field. This seems to be the case with the React and Angular and can be fixed by manually emitting input-events.
-For React this might works:
+For React this might work:
 
 `let ev = new Event('input', { bubbles: true , simulated: true }); document.querySelector('#element').dispatchEvent(ev)`
 
