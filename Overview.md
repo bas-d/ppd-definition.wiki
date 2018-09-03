@@ -1,9 +1,30 @@
-# Password Policy Description
-This wiki aims to provide additional documentation on the JSON-version of the Password Policy Description (PPD) standard, as proposed by Moritz Horsch. As mentioned in the README, the primary resource for the PPD is [[1]](http://tuprints.ulb.tu-darmstadt.de/7003/1/Generating%20and%20Managing%20Secure%20Passwords%20for%20Online%20Accounts.pdf)
+## Root
+The root of the ppd contains a single `ppds` array, which contains 1 or more `ppd`-elements. Keyn currently only uses the first element. 
 
-## Contents
-The first chapter, _PPD_, provides a brief overview of the PPD-structure. The second chapter, _Password Generation_, provides an explanation of the elements that are necessary to generate password based on a PPD. Lastly, the chapter _Service_ explains the service-tag, which contains all the information used to automatically login and change passwords.
+## ppd-element
+A `ppd`-element always has the following required properties:
+* `name`: The name of the PPD.
+* `version`: The current PPD-version.
+* `url`: The URL of this sites PPD. Note that the id of the ppd is calculated from this URL.
 
+Furthermore, it may contain the following optional properties:
+* `timestamp`: The last time this PPD was created or changed in Unix time.
+* `properties`: These properties are used to generate password. They are explained in the chapter _Generating passwords_
+* `service`: This property is used to describe how to automatically login or change passwords on a website and is further explained in the chapter _Service_
+* `redirect`: If this PPD is a redirect-PPD, this value contains the URL of the main PPD. This property is mutually exclusive with the `service`-property.
 
-## Resources
-[1]  Horsch, Moritz. Generating and Managing Secure Passwords for Online Accounts. Technische Universität, Darmstadt [Ph.D. Thesis], (2018). Retrieved via [http://tuprints.ulb.tu-darmstadt.de/7003/1/Generating%20and%20Managing%20Secure%20Passwords%20for%20Online%20Accounts.pdf](http://tuprints.ulb.tu-darmstadt.de/7003/1/Generating%20and%20Managing%20Secure%20Passwords%20for%20Online%20Accounts.pdf)
+## Main PPDs and redirect-PPDs
+A PPD can either be a main PPD or a redirect PPD. Redirect-PPDs point to main PPDs, which allows to define multiple URLS for the same PPD. If a PPD is a redirect-PPD, the `redirect`-property contains the URL of the main PPD. An example of a redirect PPD:
+
+```
+{
+  "ppds": [
+    {
+      "name": "LinkedIn",
+      "redirect": "https://www.linkedin.com",
+      "version": "1.0",
+      "url": "https://nl.linkedin.com"
+    }
+  ]
+}
+```
