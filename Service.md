@@ -90,7 +90,7 @@ Behaviour of this type of assert can be further controlled with the following pr
 At least one of these should be in the assert. An often found pattern is either have `minOccurs: 1` or `maxOccurs: 1` (and the other undefined), meaning that the element respectively should be present or absent.
 
 ### Find
-The `expression`-property should contain the regex-pattern that should be found on the page when logged in. The pattern should evaluate to true before logging in and after logging out.
+The `expression`-property should contain the regex-pattern that should be found on the page when logged in. The pattern should evaluate to true before logging in and after logging out. The selector element should be a CSS-selector of the element on which innerHTML is called. The string that is produced will be tested for the pattern.
 Behaviour of this type of assert can be further controlled with the following properties:
 * `minOccurs`: The number of times that this pattern should be found at minimum on the page.
 * `maxOccurs`: The number of times that this pattern should be found at maximum on the page.
