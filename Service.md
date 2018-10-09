@@ -103,8 +103,8 @@ Detect whether the pages navigated to a certain URL. This type of assert is not 
 This assert is based on a [MutationObserver](https://developer.mozilla.org/nl/docs/Web/API/MutationObserver). It will start observing a node BEFORE the instruction starts and return when a mutation takes place that matches the constraints OR when the timeout happens. 
 It contains the following properties:
 * `selector`: The element that should be observed.
-* `addedNodes: An array of CSS-selectors that will be matched against the addedNodes-array in the mutation.
-* `removedNodes: An array of CSS-selectors that will be matched against the removedNodes-array in the mutation.
+* `addedNodes`: An array of CSS-selectors that will be matched against the addedNodes-array in the mutation.
+* `removedNodes`: An array of CSS-selectors that will be matched against the removedNodes-array in the mutation.
 
 ### AttributeMutation
 This assert is based on a [MutationObserver](https://developer.mozilla.org/nl/docs/Web/API/MutationObserver). It will start observing a node BEFORE the instruction starts and return when a mutation takes place that matches the constraints OR when the timeout happens. 
