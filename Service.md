@@ -111,8 +111,8 @@ This assert is based on a [MutationObserver](https://developer.mozilla.org/nl/do
 It contains the following properties:
 * `selector`: The element that should be observed.
 * `attributeName`: The name of the attribute that should be observed, e.g. `class`.
-* `addedAttributes: A string that should be present in the current attribute string of the element, but absent in the `oldAttribute` value of the mutation.
-* `removedAttributes: A string that should be present in the `oldAttribute` value of the mutation, but present in the current attribute string of the element.
+* `addedAttributes`: A string that should be present in the current attribute string of the element, but absent in the `oldAttribute` value of the mutation.
+* `removedAttributes`: A string that should be present in the `oldAttribute` value of the mutation, but present in the current attribute string of the element.
 
 
 
